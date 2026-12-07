@@ -723,6 +723,17 @@ body {
   border-radius: 999px;
   margin-top: 0.9em;
 }
+/* 複数の肩書を個別の囲みで並べる */
+.person__roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: 0.9em;
+}
+.person__roles .person__role {
+  margin-top: 0;
+  line-height: 1.5;
+}
 .timeline { margin-top: clamp(1.25rem, 2.5vw, 1.75rem); }
 .timeline li {
   display: grid;
