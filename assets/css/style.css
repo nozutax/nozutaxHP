@@ -1370,3 +1370,59 @@ a:hover > .ext { transform: translate(2px, -2px); color: var(--white); }
   .section, .hero { background: #fff !important; color: #000 !important; padding-block: 1.5rem; min-height: auto; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* =========================================================
+   下層ページ（例: /toyama-clinic/）
+   ========================================================= */
+/* 見出しエリアは全画面にせず、ヘッダー分の余白だけ確保する */
+.hero--sub {
+  min-height: auto;
+  padding-top: calc(var(--header-h) + clamp(1.5rem, 4vw, 3rem));
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+.hero--sub .hero__title { font-size: clamp(1.75rem, 4.6vw, 3.25rem); }
+
+/* パンくずリスト */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  font-size: var(--size-small);
+  color: var(--mist);
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+.breadcrumb a { color: var(--mist); text-decoration: underline; text-underline-offset: 0.2em; }
+.breadcrumb a:hover { color: var(--white); }
+
+/* 手続きの注記 */
+.flow-note {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: var(--size-small);
+  line-height: 1.9;
+  color: rgba(253, 252, 249, 0.72);
+}
+.flow-note a { color: var(--white); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* 明るい地で使うリンク一覧 */
+.info-list--light { margin-top: clamp(1.5rem, 3vw, 2rem); }
+.info-list--light li { border-bottom-color: rgba(10, 23, 18, 0.15); }
+.info-list--light a:hover::before { background: var(--deep); }
+.info-list--light a:hover > .ext { color: var(--deep); }
+
+/* ページ末尾の相談導線 */
+.cta-block { position: relative; z-index: 2; }
+.cta-block .sec-lead { margin-top: 1rem; }
+
+/* トップページ → 下層ページへの導線 */
+.service__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: 1rem;
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.service__link:hover .arrow { transform: translateX(4px); }
+.service__link .arrow { display: inline-block; transition: transform 0.4s var(--ease-out); }
+.service__link + .service__link { margin-left: 1.5rem; }
