@@ -775,6 +775,35 @@ body {
   border-radius: 50%;
   background: var(--signal);
 }
+/* 修了バッジ付きの行：文字の右にバッジを並べる */
+.person__notes li.person__note--badge {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+}
+/* 行頭の点は文字の1行目にそろえる（バッジの高さに引っぱられないように） */
+.person__notes li.person__note--badge::before { display: none; }
+.person__note--badge > span {
+  position: relative;
+  min-width: 0;
+}
+.person__note--badge > span::before {
+  content: "";
+  position: absolute;
+  left: -0.9em;
+  top: 0.65em;
+  width: 0.35em;
+  height: 0.35em;
+  border-radius: 50%;
+  background: var(--signal);
+}
+.person__badge {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
 
 /* =========================================================
    06 お客様の声
